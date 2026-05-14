@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>StartScreen</class>
+ <widget class="QWidget" name="StartScreen">
+  <property name="geometry">
+   <rect><x>0</x><y>0</y><width>900</width><height>700</height></rect>
+  </property>
+  <property name="windowTitle">
+   <string>Go Oyunu</string>
+  </property>
+  <layout class="QVBoxLayout" name="mainLayout">
+   <property name="spacing"><number>0</number></property>
+   <property name="leftMargin"><number>0</number></property>
+   <property name="topMargin"><number>0</number></property>
+   <property name="rightMargin"><number>0</number></property>
+   <property name="bottomMargin"><number>0</number></property>
+
+   <!-- Üst dekoratif şerit -->
+   <item>
+    <widget class="QFrame" name="topBar">
+     <property name="minimumSize"><size><width>0</width><height>6</height></size></property>
+     <property name="maximumSize"><size><width>16777215</width><height>6</height></size></property>
+     <property name="frameShape"><enum>QFrame::NoFrame</enum></property>
+     <property name="styleSheet">
+      <string>background: qlineargradient(x1:0,y1:0,x2:1,y2:0,stop:0 #E94560,stop:1 #8A2BE2);</string>
+     </property>
+    </widget>
+   </item>
+
+   <!-- Orta alan -->
+   <item>
+    <widget class="QWidget" name="centerWidget">
+     <layout class="QVBoxLayout" name="centerLayout">
+      <property name="spacing"><number>0</number></property>
+
+      <item>
+       <spacer name="spacerTop">
+        <property name="orientation"><enum>Qt::Vertical</enum></property>
+        <property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property>
+       </spacer>
+      </item>
+
+      <!-- Başlık -->
+      <item>
+       <widget class="QLabel" name="titleLabel">
+        <property name="text"><string>GO</string></property>
+        <property name="alignment"><set>Qt::AlignHCenter|Qt::AlignVCenter</set></property>
+        <property name="styleSheet">
+         <string>font-size: 80px; font-weight: bold; color: #E94560; letter-spacing: 12px;</string>
+        </property>
+       </widget>
+      </item>
+
+      <!-- Alt başlık -->
+      <item>
+       <widget class="QLabel" name="subtitleLabel">
+        <property name="text"><string>O Y U N U</string></property>
+        <property name="alignment"><set>Qt::AlignHCenter|Qt::AlignVCenter</set></property>
+        <property name="styleSheet">
+         <string>font-size: 22px; color: #888888; letter-spacing: 14px; margin-bottom: 20px;</string>
+        </property>
+       </widget>
+      </item>
+
+      <!-- Form kartı -->
+      <item alignment="Qt::AlignHCenter">
+       <widget class="QFrame" name="cardFrame">
+        <property name="minimumWidth"><number>420</number></property>
+        <property name="maximumWidth"><number>420</number></property>
+        <property name="frameShape"><enum>QFrame::StyledPanel</enum></property>
+        <property name="styleSheet">
+         <string>QFrame { background: #16213E; border-radius: 16px; border: 1px solid #0F3460; }</string>
+        </property>
+        <layout class="QVBoxLayout" name="cardLayout">
+         <property name="leftMargin"><number>32</number></property>
+         <property name="topMargin"><number>28</number></property>
+         <property name="rightMargin"><number>32</number></property>
+         <property name="bottomMargin"><number>28</number></property>
+         <property name="spacing"><number>10</number></property>
+
+         <!-- IP -->
+         <item>
+          <widget class="QLabel" name="label_ip">
+           <property name="text"><string>SUNUCU IP ADRESİ</string></property>
+           <property name="styleSheet"><string>color: #888888; font-size: 11px; background: transparent; border: none;</string></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLineEdit" name="ip_edit">
+           <property name="text"><string>127.0.0.1</string></property>
+           <property name="placeholderText"><string>örn: 54.123.45.67</string></property>
+          </widget>
+         </item>
+
+         <!-- Port -->
+         <item>
+          <widget class="QLabel" name="label_port">
+           <property name="text"><string>PORT</string></property>
+           <property name="styleSheet"><string>color: #888888; font-size: 11px; background: transparent; border: none;</string></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLineEdit" name="port_edit">
+           <property name="text"><string>5555</string></property>
+           <property name="placeholderText"><string>5555</string></property>
+          </widget>
+         </item>
+
+         <!-- Ad -->
+         <item>
+          <widget class="QLabel" name="label_name">
+           <property name="text"><string>OYUNCU ADINIZ</string></property>
+           <property name="styleSheet"><string>color: #888888; font-size: 11px; background: transparent; border: none;</string></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLineEdit" name="name_edit">
+           <property name="placeholderText"><string>Adınızı girin...</string></property>
+           <property name="maxLength"><number>20</number></property>
+          </widget>
+         </item>
+
+         <!-- Tahta boyutu -->
+         <item>
+          <widget class="QLabel" name="label_size">
+           <property name="text"><string>TAHTA BOYUTU  (ilk oyuncu seçer)</string></property>
+           <property name="styleSheet"><string>color: #888888; font-size: 11px; background: transparent; border: none;</string></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QWidget" name="sizeWidget">
+           <property name="styleSheet"><string>background: transparent;</string></property>
+           <layout class="QHBoxLayout" name="sizeLayout">
+            <property name="leftMargin"><number>0</number></property>
+            <property name="topMargin"><number>0</number></property>
+            <property name="rightMargin"><number>0</number></property>
+            <property name="bottomMargin"><number>0</number></property>
+            <item>
+             <widget class="QRadioButton" name="rb_9">
+              <property name="text"><string>9×9</string></property>
+              <property name="styleSheet"><string>color: #E0E0E0; font-size: 14px;</string></property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QRadioButton" name="rb_13">
+              <property name="text"><string>13×13</string></property>
+              <property name="styleSheet"><string>color: #E0E0E0; font-size: 14px;</string></property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QRadioButton" name="rb_19">
+              <property name="text"><string>19×19</string></property>
+              <property name="checked"><bool>true</bool></property>
+              <property name="styleSheet"><string>color: #E0E0E0; font-size: 14px;</string></property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="sizeSpacer">
+              <property name="orientation"><enum>Qt::Horizontal</enum></property>
+              <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
+             </spacer>
+            </item>
+           </layout>
+          </widget>
+         </item>
+
+         <item>
+          <spacer name="spacerCard">
+           <property name="orientation"><enum>Qt::Vertical</enum></property>
+           <property name="sizeHint" stdset="0"><size><width>20</width><height>8</height></size></property>
+          </spacer>
+         </item>
+
+         <!-- Bağlan butonu -->
+         <item alignment="Qt::AlignHCenter">
+          <widget class="QPushButton" name="connect_btn">
+           <property name="text"><string>BAĞLAN</string></property>
+           <property name="minimumSize"><size><width>200</width><height>48</height></size></property>
+           <property name="styleSheet">
+            <string>QPushButton { background: #E94560; color: white; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; } QPushButton:hover { background: #C73652; } QPushButton:disabled { background: #444455; color: #777788; }</string>
+           </property>
+          </widget>
+         </item>
+
+         <!-- Durum etiketi -->
+         <item>
+          <widget class="QLabel" name="status_lbl">
+           <property name="text"><string/></property>
+           <property name="alignment"><set>Qt::AlignHCenter|Qt::AlignVCenter</set></property>
+           <property name="wordWrap"><bool>true</bool></property>
+           <property name="styleSheet"><string>color: #E94560; font-size: 12px; background: transparent; border: none;</string></property>
+          </widget>
+         </item>
+
+        </layout>
+       </widget>
+      </item>
+
+      <item>
+       <spacer name="spacerBottom">
+        <property name="orientation"><enum>Qt::Vertical</enum></property>
+        <property name="sizeHint" stdset="0"><size><width>20</width><height>30</height></size></property>
+       </spacer>
+      </item>
+
+     </layout>
+    </widget>
+   </item>
+
+   <!-- Alt bilgi -->
+   <item>
+    <widget class="QLabel" name="footerLabel">
+     <property name="text"><string>© 2025 Go Oyunu  ·  Sunucu AWS üzerinde çalışmaktadır</string></property>
+     <property name="alignment"><set>Qt::AlignHCenter|Qt::AlignVCenter</set></property>
+     <property name="styleSheet"><string>color: #888888; font-size: 11px; margin: 8px;</string></property>
+    </widget>
+   </item>
+
+   <!-- Alt dekoratif şerit -->
+   <item>
+    <widget class="QFrame" name="bottomBar">
+     <property name="minimumSize"><size><width>0</width><height>6</height></size></property>
+     <property name="maximumSize"><size><width>16777215</width><height>6</height></size></property>
+     <property name="frameShape"><enum>QFrame::NoFrame</enum></property>
+     <property name="styleSheet">
+      <string>background: qlineargradient(x1:0,y1:0,x2:1,y2:0,stop:0 #8A2BE2,stop:1 #E94560);</string>
+     </property>
+    </widget>
+   </item>
+
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

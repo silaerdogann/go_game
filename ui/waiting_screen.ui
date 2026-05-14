@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>WaitingScreen</class>
+ <widget class="QWidget" name="WaitingScreen">
+  <property name="geometry">
+   <rect><x>0</x><y>0</y><width>900</width><height>700</height></rect>
+  </property>
+  <property name="windowTitle">
+   <string>Go Oyunu — Bekleniyor</string>
+  </property>
+  <layout class="QVBoxLayout" name="mainLayout">
+   <property name="spacing"><number>20</number></property>
+
+   <item>
+    <spacer name="spacerTop">
+     <property name="orientation"><enum>Qt::Vertical</enum></property>
+     <property name="sizeHint" stdset="0"><size><width>20</width><height>80</height></size></property>
+    </spacer>
+   </item>
+
+   <!-- Kum saati ikonu -->
+   <item alignment="Qt::AlignHCenter">
+    <widget class="QLabel" name="iconLabel">
+     <property name="text"><string>⏳</string></property>
+     <property name="alignment"><set>Qt::AlignHCenter|Qt::AlignVCenter</set></property>
+     <property name="styleSheet"><string>font-size: 60px;</string></property>
+    </widget>
+   </item>
+
+   <!-- Ana başlık -->
+   <item alignment="Qt::AlignHCenter">
+    <widget class="QLabel" name="titleLabel">
+     <property name="text"><string>Rakip Bekleniyor</string></property>
+     <property name="alignment"><set>Qt::AlignHCenter|Qt::AlignVCenter</set></property>
+     <property name="styleSheet">
+      <string>font-size: 28px; font-weight: bold; color: #E0E0E0;</string>
+     </property>
+    </widget>
+   </item>
+
+   <!-- Animasyonlu nokta göstergesi -->
+   <item alignment="Qt::AlignHCenter">
+    <widget class="QLabel" name="dots_lbl">
+     <property name="text"><string>• • •</string></property>
+     <property name="alignment"><set>Qt::AlignHCenter|Qt::AlignVCenter</set></property>
+     <property name="styleSheet">
+      <string>font-size: 24px; color: #E94560;</string>
+     </property>
+    </widget>
+   </item>
+
+   <!-- Oyuncu bilgisi -->
+   <item alignment="Qt::AlignHCenter">
+    <widget class="QLabel" name="info_lbl">
+     <property name="text"><string></string></property>
+     <property name="alignment"><set>Qt::AlignHCenter|Qt::AlignVCenter</set></property>
+     <property name="styleSheet">
+      <string>font-size: 14px; color: #888888;</string>
+     </property>
+    </widget>
+   </item>
+
+   <item>
+    <spacer name="spacerMid">
+     <property name="orientation"><enum>Qt::Vertical</enum></property>
+     <property name="sizeHint" stdset="0"><size><width>20</width><height>20</height></size></property>
+    </spacer>
+   </item>
+
+   <!-- İptal butonu -->
+   <item alignment="Qt::AlignHCenter">
+    <widget class="QPushButton" name="cancel_btn">
+     <property name="text"><string>İptal</string></property>
+     <property name="minimumSize"><size><width>120</width><height>42</height></size></property>
+     <property name="styleSheet">
+      <string>QPushButton { background: #0F3460; color: white; border: none; border-radius: 8px; font-size: 14px; font-weight: bold; } QPushButton:hover { background: #1A4A80; }</string>
+     </property>
+    </widget>
+   </item>
+
+   <item>
+    <spacer name="spacerBottom">
+     <property name="orientation"><enum>Qt::Vertical</enum></property>
+     <property name="sizeHint" stdset="0"><size><width>20</width><height>80</height></size></property>
+    </spacer>
+   </item>
+
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

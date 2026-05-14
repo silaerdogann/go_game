@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>EndScreen</class>
+ <widget class="QWidget" name="EndScreen">
+  <property name="geometry">
+   <rect><x>0</x><y>0</y><width>900</width><height>700</height></rect>
+  </property>
+  <property name="windowTitle">
+   <string>Go Oyunu — Oyun Sonu</string>
+  </property>
+  <layout class="QVBoxLayout" name="mainLayout">
+   <property name="spacing"><number>14</number></property>
+
+   <item>
+    <spacer name="spacerTop">
+     <property name="orientation"><enum>Qt::Vertical</enum></property>
+     <property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property>
+    </spacer>
+   </item>
+
+   <!-- Sonuç başlığı -->
+   <item alignment="Qt::AlignHCenter">
+    <widget class="QLabel" name="result_lbl">
+     <property name="text"><string>—</string></property>
+     <property name="alignment"><set>Qt::AlignHCenter|Qt::AlignVCenter</set></property>
+     <property name="styleSheet">
+      <string>font-size: 40px; font-weight: bold; color: #E94560;</string>
+     </property>
+    </widget>
+   </item>
+
+   <!-- Alt başlık -->
+   <item alignment="Qt::AlignHCenter">
+    <widget class="QLabel" name="sub_lbl">
+     <property name="text"><string></string></property>
+     <property name="alignment"><set>Qt::AlignHCenter|Qt::AlignVCenter</set></property>
+     <property name="styleSheet"><string>font-size: 16px; color: #E0E0E0;</string></property>
+    </widget>
+   </item>
+
+   <!-- Skor kartı -->
+   <item alignment="Qt::AlignHCenter">
+    <widget class="QFrame" name="scoreCard">
+     <property name="minimumWidth"><number>360</number></property>
+     <property name="maximumWidth"><number>360</number></property>
+     <property name="frameShape"><enum>QFrame::StyledPanel</enum></property>
+     <property name="styleSheet">
+      <string>QFrame#scoreCard { background: #16213E; border-radius: 12px; border: 1px solid #0F3460; }</string>
+     </property>
+     <layout class="QVBoxLayout" name="scoreLayout">
+      <property name="leftMargin"><number>24</number></property>
+      <property name="topMargin"><number>20</number></property>
+      <property name="rightMargin"><number>24</number></property>
+      <property name="bottomMargin"><number>20</number></property>
+      <property name="spacing"><number>6</number></property>
+
+      <!-- Skor tablosu başlığı -->
+      <item>
+       <widget class="QLabel" name="scoreTitle">
+        <property name="text"><string>SKOR TABLOSU</string></property>
+        <property name="alignment"><set>Qt::AlignHCenter|Qt::AlignVCenter</set></property>
+        <property name="styleSheet">
+         <string>font-size: 13px; font-weight: bold; color: #E94560; margin-bottom: 6px; background: transparent;</string>
+        </property>
+       </widget>
+      </item>
+
+      <!-- Siyah satırları -->
+      <item>
+       <widget class="QLabel" name="lbl_b_stones">
+        <property name="text"><string>⚫ Siyah — Taşlar:</string></property>
+        <property name="styleSheet"><string>color: #888888; background: transparent;</string></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="val_b_stones">
+        <property name="text"><string>—</string></property>
+        <property name="alignment"><set>Qt::AlignRight|Qt::AlignVCenter</set></property>
+        <property name="styleSheet"><string>color: #E0E0E0; font-weight: bold; background: transparent;</string></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="lbl_b_terr">
+        <property name="text"><string>⚫ Siyah — Bölge:</string></property>
+        <property name="styleSheet"><string>color: #888888; background: transparent;</string></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="val_b_terr">
+        <property name="text"><string>—</string></property>
+        <property name="alignment"><set>Qt::AlignRight|Qt::AlignVCenter</set></property>
+        <property name="styleSheet"><string>color: #E0E0E0; font-weight: bold; background: transparent;</string></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="lbl_b_cap">
+        <property name="text"><string>⚫ Siyah — Yakalamalar:</string></property>
+        <property name="styleSheet"><string>color: #888888; background: transparent;</string></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="val_b_cap">
+        <property name="text"><string>—</string></property>
+        <property name="alignment"><set>Qt::AlignRight|Qt::AlignVCenter</set></property>
+        <property name="styleSheet"><string>color: #E0E0E0; font-weight: bold; background: transparent;</string></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="lbl_b_total">
+        <property name="text"><string>⚫ Siyah TOPLAM:</string></property>
+        <property name="styleSheet"><string>color: #E0E0E0; font-weight: bold; background: transparent;</string></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="val_b_total">
+        <property name="text"><string>—</string></property>
+        <property name="alignment"><set>Qt::AlignRight|Qt::AlignVCenter</set></property>
+        <property name="styleSheet"><string>color: #E94560; font-size: 15px; font-weight: bold; background: transparent;</string></property>
+       </widget>
+      </item>
+
+      <!-- Ayırıcı -->
+      <item>
+       <widget class="QFrame" name="scoreSep">
+        <property name="frameShape"><enum>QFrame::HLine</enum></property>
+        <property name="frameShadow"><enum>QFrame::Sunken</enum></property>
+        <property name="styleSheet"><string>color: #0F3460;</string></property>
+       </widget>
+      </item>
+
+      <!-- Beyaz satırları -->
+      <item>
+       <widget class="QLabel" name="lbl_w_stones">
+        <property name="text"><string>⚪ Beyaz — Taşlar:</string></property>
+        <property name="styleSheet"><string>color: #888888; background: transparent;</string></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="val_w_stones">
+        <property name="text"><string>—</string></property>
+        <property name="alignment"><set>Qt::AlignRight|Qt::AlignVCenter</set></property>
+        <property name="styleSheet"><string>color: #E0E0E0; font-weight: bold; background: transparent;</string></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="lbl_w_terr">
+        <property name="text"><string>⚪ Beyaz — Bölge:</string></property>
+        <property name="styleSheet"><string>color: #888888; background: transparent;</string></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="val_w_terr">
+        <property name="text"><string>—</string></property>
+        <property name="alignment"><set>Qt::AlignRight|Qt::AlignVCenter</set></property>
+        <property name="styleSheet"><string>color: #E0E0E0; font-weight: bold; background: transparent;</string></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="lbl_w_cap">
+        <property name="text"><string>⚪ Beyaz — Yakalamalar:</string></property>
+        <property name="styleSheet"><string>color: #888888; background: transparent;</string></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="val_w_cap">
+        <property name="text"><string>—</string></property>
+        <property name="alignment"><set>Qt::AlignRight|Qt::AlignVCenter</set></property>
+        <property name="styleSheet"><string>color: #E0E0E0; font-weight: bold; background: transparent;</string></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="lbl_w_komi">
+        <property name="text"><string>⚪ Beyaz — Komi:</string></property>
+        <property name="styleSheet"><string>color: #888888; background: transparent;</string></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="val_w_komi">
+        <property name="text"><string>+6.5</string></property>
+        <property name="alignment"><set>Qt::AlignRight|Qt::AlignVCenter</set></property>
+        <property name="styleSheet"><string>color: #E0E0E0; font-weight: bold; background: transparent;</string></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="lbl_w_total">
+        <property name="text"><string>⚪ Beyaz TOPLAM:</string></property>
+        <property name="styleSheet"><string>color: #E0E0E0; font-weight: bold; background: transparent;</string></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="val_w_total">
+        <property name="text"><string>—</string></property>
+        <property name="alignment"><set>Qt::AlignRight|Qt::AlignVCenter</set></property>
+        <property name="styleSheet"><string>color: #E94560; font-size: 15px; font-weight: bold; background: transparent;</string></property>
+       </widget>
+      </item>
+
+     </layout>
+    </widget>
+   </item>
+
+   <!-- Butonlar -->
+   <item alignment="Qt::AlignHCenter">
+    <widget class="QWidget" name="btnWidget">
+     <property name="styleSheet"><string>background: transparent;</string></property>
+     <layout class="QHBoxLayout" name="btnLayout">
+      <property name="spacing"><number>16</number></property>
+      <item>
+       <widget class="QPushButton" name="play_again_btn">
+        <property name="text"><string>Tekrar Oyna  ▶</string></property>
+        <property name="minimumSize"><size><width>160</width><height>48</height></size></property>
+        <property name="styleSheet">
+         <string>QPushButton { background: #E94560; color: white; border: none; border-radius: 8px; font-size: 14px; font-weight: bold; } QPushButton:hover { background: #C73652; } QPushButton:disabled { background: #444455; color: #777788; }</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="quit_btn">
+        <property name="text"><string>Çıkış</string></property>
+        <property name="minimumSize"><size><width>120</width><height>48</height></size></property>
+        <property name="styleSheet">
+         <string>QPushButton { background: #0F3460; color: white; border: none; border-radius: 8px; font-size: 14px; font-weight: bold; } QPushButton:hover { background: #1A4A80; }</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+
+   <!-- Bekleme mesajı -->
+   <item alignment="Qt::AlignHCenter">
+    <widget class="QLabel" name="wait_lbl">
+     <property name="text"><string></string></property>
+     <property name="alignment"><set>Qt::AlignHCenter|Qt::AlignVCenter</set></property>
+     <property name="styleSheet"><string>color: #888888; font-size: 12px;</string></property>
+    </widget>
+   </item>
+
+   <item>
+    <spacer name="spacerBottom">
+     <property name="orientation"><enum>Qt::Vertical</enum></property>
+     <property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property>
+    </spacer>
+   </item>
+
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

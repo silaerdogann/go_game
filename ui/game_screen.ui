@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>GameScreen</class>
+ <widget class="QWidget" name="GameScreen">
+  <property name="geometry">
+   <rect><x>0</x><y>0</y><width>1100</width><height>760</height></rect>
+  </property>
+  <property name="windowTitle">
+   <string>Go Oyunu — Oyun</string>
+  </property>
+  <layout class="QHBoxLayout" name="mainLayout">
+   <property name="leftMargin"><number>16</number></property>
+   <property name="topMargin"><number>16</number></property>
+   <property name="rightMargin"><number>16</number></property>
+   <property name="bottomMargin"><number>16</number></property>
+   <property name="spacing"><number>16</number></property>
+
+   <!-- Go Tahtası (Promoted Widget: GoBoard) -->
+   <item>
+    <widget class="GoBoard" name="board_widget">
+     <property name="minimumSize"><size><width>400</width><height>400</height></size></property>
+    </widget>
+   </item>
+
+   <!-- Sağ Bilgi Paneli -->
+   <item>
+    <widget class="QFrame" name="infoPanel">
+     <property name="minimumWidth"><number>220</number></property>
+     <property name="maximumWidth"><number>220</number></property>
+     <property name="frameShape"><enum>QFrame::StyledPanel</enum></property>
+     <property name="styleSheet">
+      <string>QFrame#infoPanel { background: #16213E; border-radius: 12px; border: 1px solid #0F3460; }</string>
+     </property>
+     <layout class="QVBoxLayout" name="panelLayout">
+      <property name="leftMargin"><number>14</number></property>
+      <property name="topMargin"><number>14</number></property>
+      <property name="rightMargin"><number>14</number></property>
+      <property name="bottomMargin"><number>14</number></property>
+      <property name="spacing"><number>8</number></property>
+
+      <!-- Sıra etiketi -->
+      <item>
+       <widget class="QLabel" name="turn_lbl">
+        <property name="text"><string>Sıra: —</string></property>
+        <property name="alignment"><set>Qt::AlignHCenter|Qt::AlignVCenter</set></property>
+        <property name="styleSheet">
+         <string>font-size: 14px; font-weight: bold; color: #E94560; background: #0F3460; border-radius: 8px; padding: 8px;</string>
+        </property>
+       </widget>
+      </item>
+
+      <!-- Oyuncu bilgisi -->
+      <item>
+       <widget class="QLabel" name="player_lbl">
+        <property name="text"><string></string></property>
+        <property name="alignment"><set>Qt::AlignHCenter|Qt::AlignVCenter</set></property>
+        <property name="wordWrap"><bool>true</bool></property>
+        <property name="styleSheet"><string>font-size: 12px; color: #888888; background: transparent;</string></property>
+       </widget>
+      </item>
+
+      <!-- Ayırıcı -->
+      <item>
+       <widget class="QFrame" name="sep1">
+        <property name="frameShape"><enum>QFrame::HLine</enum></property>
+        <property name="frameShadow"><enum>QFrame::Sunken</enum></property>
+        <property name="styleSheet"><string>color: #0F3460;</string></property>
+       </widget>
+      </item>
+
+      <!-- Yakalanan taşlar başlığı -->
+      <item>
+       <widget class="QLabel" name="label_cap">
+        <property name="text"><string>YAKALANAN TAŞLAR</string></property>
+        <property name="styleSheet"><string>color: #888888; font-size: 10px; background: transparent;</string></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="black_cap_lbl">
+        <property name="text"><string>⚫  Siyah: 0</string></property>
+        <property name="styleSheet"><string>color: #E0E0E0; background: transparent;</string></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="white_cap_lbl">
+        <property name="text"><string>⚪  Beyaz: 0</string></property>
+        <property name="styleSheet"><string>color: #E0E0E0; background: transparent;</string></property>
+       </widget>
+      </item>
+
+      <!-- Ayırıcı -->
+      <item>
+       <widget class="QFrame" name="sep2">
+        <property name="frameShape"><enum>QFrame::HLine</enum></property>
+        <property name="frameShadow"><enum>QFrame::Sunken</enum></property>
+        <property name="styleSheet"><string>color: #0F3460;</string></property>
+       </widget>
+      </item>
+
+      <!-- Hamle sayısı -->
+      <item>
+       <widget class="QLabel" name="label_move">
+        <property name="text"><string>HAMLE</string></property>
+        <property name="styleSheet"><string>color: #888888; font-size: 10px; background: transparent;</string></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="move_lbl">
+        <property name="text"><string>0</string></property>
+        <property name="styleSheet"><string>font-size: 20px; font-weight: bold; color: #E0E0E0; background: transparent;</string></property>
+       </widget>
+      </item>
+
+      <!-- Ayırıcı -->
+      <item>
+       <widget class="QFrame" name="sep3">
+        <property name="frameShape"><enum>QFrame::HLine</enum></property>
+        <property name="frameShadow"><enum>QFrame::Sunken</enum></property>
+        <property name="styleSheet"><string>color: #0F3460;</string></property>
+       </widget>
+      </item>
+
+      <!-- Pas Geç -->
+      <item>
+       <widget class="QPushButton" name="pass_btn">
+        <property name="text"><string>Pas Geç</string></property>
+        <property name="minimumSize"><size><width>80</width><height>36</height></size></property>
+        <property name="styleSheet">
+         <string>QPushButton { background: #E94560; color: white; border: none; border-radius: 8px; font-size: 13px; font-weight: bold; } QPushButton:hover { background: #C73652; } QPushButton:disabled { background: #444455; color: #777788; }</string>
+        </property>
+       </widget>
+      </item>
+
+      <!-- Teslim Ol -->
+      <item>
+       <widget class="QPushButton" name="resign_btn">
+        <property name="text"><string>Teslim Ol</string></property>
+        <property name="minimumSize"><size><width>80</width><height>36</height></size></property>
+        <property name="styleSheet">
+         <string>QPushButton { background: #0F3460; color: white; border: none; border-radius: 8px; font-size: 13px; font-weight: bold; } QPushButton:hover { background: #1A4A80; }</string>
+        </property>
+       </widget>
+      </item>
+
+      <!-- Ayırıcı -->
+      <item>
+       <widget class="QFrame" name="sep4">
+        <property name="frameShape"><enum>QFrame::HLine</enum></property>
+        <property name="frameShadow"><enum>QFrame::Sunken</enum></property>
+        <property name="styleSheet"><string>color: #0F3460;</string></property>
+       </widget>
+      </item>
+
+      <!-- Sohbet başlığı -->
+      <item>
+       <widget class="QLabel" name="label_chat">
+        <property name="text"><string>SOHBET</string></property>
+        <property name="styleSheet"><string>color: #888888; font-size: 10px; background: transparent;</string></property>
+       </widget>
+      </item>
+
+      <!-- Sohbet ekranı -->
+      <item>
+       <widget class="QTextEdit" name="chat_display">
+        <property name="readOnly"><bool>true</bool></property>
+        <property name="minimumSize"><size><width>0</width><height>110</height></size></property>
+        <property name="maximumSize"><size><width>16777215</width><height>110</height></size></property>
+        <property name="styleSheet">
+         <string>background: #0F3460; border: 1px solid #E94560; border-radius: 6px; padding: 4px; font-size: 12px; color: #E0E0E0;</string>
+        </property>
+       </widget>
+      </item>
+
+      <!-- Sohbet giriş alanı -->
+      <item>
+       <widget class="QWidget" name="chatInputWidget">
+        <property name="styleSheet"><string>background: transparent;</string></property>
+        <layout class="QHBoxLayout" name="chatLayout">
+         <property name="leftMargin"><number>0</number></property>
+         <property name="topMargin"><number>0</number></property>
+         <property name="rightMargin"><number>0</number></property>
+         <property name="bottomMargin"><number>0</number></property>
+         <property name="spacing"><number>4</number></property>
+         <item>
+          <widget class="QLineEdit" name="chat_input">
+           <property name="placeholderText"><string>Mesaj...</string></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="send_btn">
+           <property name="text"><string>➤</string></property>
+           <property name="minimumSize"><size><width>34</width><height>34</height></size></property>
+           <property name="maximumSize"><size><width>34</width><height>34</height></size></property>
+           <property name="styleSheet">
+            <string>QPushButton { background: #E94560; color: white; border: none; border-radius: 6px; font-size: 14px; } QPushButton:hover { background: #C73652; }</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+
+      <!-- Esneyici boşluk -->
+      <item>
+       <spacer name="panelSpacer">
+        <property name="orientation"><enum>Qt::Vertical</enum></property>
+        <property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property>
+       </spacer>
+      </item>
+
+     </layout>
+    </widget>
+   </item>
+
+  </layout>
+ </widget>
+
+ <!-- Qt Designer promoted widget tanımı -->
+ <customwidgets>
+  <customwidget>
+   <class>GoBoard</class>
+   <extends>QWidget</extends>
+   <header>go_board</header>
+  </customwidget>
+ </customwidgets>
+
+ <resources/>
+ <connections/>
+</ui>
